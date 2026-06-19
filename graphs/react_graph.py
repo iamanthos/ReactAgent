@@ -15,6 +15,25 @@ from agents.executor import (
     executor_node
 )
 
+
+def should_continue(state):
+
+    if state.get(
+        "action"
+    ) == "finish":
+
+        return "end"
+
+    if state.get(
+        "iteration",
+        0
+    ) >= 5:
+
+        return "end"
+
+    return "continue"
+
+
 builder = StateGraph(
     AgentState
 )
@@ -38,9 +57,13 @@ builder.add_edge(
     "executor"
 )
 
-builder.add_edge(
+builder.add_conditional_edges(
     "executor",
-    END
+    should_continue,
+    {
+        "continue": "reasoner",
+        "end": END
+    }
 )
 
 graph = builder.compile()

@@ -4,25 +4,27 @@ from tools.search import web_search
 
 def executor_node(state):
 
-    print("\n===== THOUGHT =====")
-    print(state.get("thought"))
-
-    print("\n===== ACTION =====")
-    print(state.get("action"))
-
-    print("\n===== ACTION INPUT =====")
-    print(state.get("action_input", ""))
-
     action = state.get(
         "action",
         ""
     )
 
-    # =====================
-    # FINISH
-    # =====================
+    print("\n===== THOUGHT =====")
+    print(
+        state.get(
+            "thought",
+            ""
+        )
+    )
+
+    print("\n===== ACTION =====")
+    print(action)
 
     if action == "finish":
+
+        print(
+            "\n===== FINAL ANSWER GENERATED ====="
+        )
 
         return {
             "answer": state.get(
@@ -31,11 +33,19 @@ def executor_node(state):
             )
         }
 
-    # =====================
-    # CALCULATOR
-    # =====================
+    print("\n===== ACTION INPUT =====")
+    print(
+        state.get(
+            "action_input",
+            ""
+        )
+    )
 
-    elif action == "calculator":
+    # -------------------
+    # Calculator
+    # -------------------
+
+    if action == "calculator":
 
         result = calculator(
             state["action_input"]
@@ -45,13 +55,12 @@ def executor_node(state):
         print(result)
 
         return {
-            "observation": result,
-            "answer": result
+            "observation": str(result)
         }
 
-    # =====================
-    # WEB SEARCH
-    # =====================
+    # -------------------
+    # Web Search
+    # -------------------
 
     elif action == "web_search":
 
@@ -63,8 +72,7 @@ def executor_node(state):
         print(result)
 
         return {
-            "observation": str(result),
-            "answer": str(result)
+            "observation": str(result)
         }
 
     return {

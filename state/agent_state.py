@@ -15,4 +15,4 @@ class AgentState(TypedDict, total=False):
 
     answer: str
 
-    done: bool
+    iteration: int

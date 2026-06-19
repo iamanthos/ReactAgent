@@ -6,9 +6,15 @@ query = input(
 
 result = graph.invoke(
     {
-        "query": query
+        "query": query,
+        "iteration": 0
     }
 )
 
 print("\n===== FINAL ANSWER =====")
-print(result["answer"])
+print(
+    result.get(
+        "answer",
+        "No answer generated"
+    )
+)

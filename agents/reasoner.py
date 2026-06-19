@@ -43,7 +43,11 @@ def reasoner_node(state):
             "answer": data.get(
                 "answer",
                 ""
-            )
+            ),
+            "iteration": state.get(
+                "iteration",
+                0
+            ) + 1
         }
 
     except Exception as e:
@@ -52,7 +56,7 @@ def reasoner_node(state):
         print(e)
 
         return {
-            "thought": "Failed to parse",
+            "thought": "Parse failure",
             "action": "finish",
-            "answer": "Unable to process request"
+            "answer": "Unable to process response"
         }

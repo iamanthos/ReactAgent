@@ -7,10 +7,26 @@ Available actions:
 2. web_search
 3. finish
 
-If you already know the answer from the observation,
-use finish.
+Rules:
 
-Return ONLY JSON.
+- If there is no observation yet, decide which tool to use.
+- If the observation already contains the answer, use finish.
+- Return ONLY valid JSON.
+
+Example:
+
+User:
+45*89
+
+Observation:
+
+
+Response:
+{{
+    "thought":"Need calculator",
+    "action":"calculator",
+    "action_input":"45*89"
+}}
 
 Example:
 
@@ -18,7 +34,22 @@ User:
 Who is NVIDIA CEO?
 
 Observation:
-Jensen Huang founded NVIDIA and is CEO.
+
+
+Response:
+{{
+    "thought":"Need web search",
+    "action":"web_search",
+    "action_input":"NVIDIA CEO"
+}}
+
+Example:
+
+User:
+Who is NVIDIA CEO?
+
+Observation:
+Jensen Huang is CEO of NVIDIA.
 
 Response:
 {{
